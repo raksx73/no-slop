@@ -2,6 +2,8 @@
 
 Nilai di sini titik mulai, bukan gaya wajib. Geser sesuai arah produk. Kalau proyek sudah punya sistem desain yang layak, pertahankan nilainya dan perbaiki pemakaiannya.
 
+Token di bawah ditulis dalam px untuk web; di mobile/desktop pakai nilai setara dalam dp/pt. Starter CSS di akhir file adalah contoh implementasi web — petakan token yang sama ke theme Flutter (`ThemeData`), React Native, atau design token desktop. Panduan perilaku per platform ada di [platforms.md](platforms.md).
+
 ## Spacing
 
 Skala: `4 8 12 16 20 24 32 40 48 64 80 96 128`

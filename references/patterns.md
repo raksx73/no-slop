@@ -1,6 +1,6 @@
 # Pola: slop vs benar
 
-Contoh konkret untuk hal-hal yang paling sering salah. Sesuaikan dengan stack proyek; prinsipnya sama di React, Vue, Svelte, HTML, atau Tailwind.
+Contoh konkret untuk hal-hal yang paling sering salah. Contoh kode di bawah memakai web/React/Tailwind; prinsipnya berlaku sama di React Native, Flutter, Electron, Tauri, dan toolkit native. Untuk detail per platform, baca [platforms.md](platforms.md).
 
 ## 1. Hero landing page
 
@@ -204,10 +204,27 @@ rg -n "Welcome back|Get Started|Supercharge|Unlock|Seamless" src
 
 Temuan tidak selalu harus dihapus (misalnya `placeholder` yang sah, gradient netral tipis di dalam satu hue), tapi setiap temuan harus punya alasan yang bisa dijelaskan.
 
-## 11. Uji screenshot (bila browser tersedia)
+## 11. Uji tampilan dan alur (sesuai platform)
+
+Web:
 
 1. Jalankan dev server.
 2. Ambil screenshot di lebar 1440, 768, dan 390px.
-3. Periksa: apakah ada pita kosong mati, teks terpotong, elemen tumpang tindih, kontras rendah, tombol tidak sejajar, preview yang terbaca di mobile?
+3. Periksa: pita kosong mati, teks terpotong, elemen tumpang tindih, kontras rendah, tombol tidak sejajar, preview yang terbaca di mobile.
 4. Klik alur utama dan cek console bersih.
-5. Ulangi perbaikan sampai lolos checklist di `SKILL.md`.
+
+Mobile/desktop:
+
+1. Jalankan di emulator/perangkat atau window desktop; kalau tidak tersedia, jalankan analyze/test/build dan catat yang belum terverifikasi.
+2. Mobile: cek safe area, back gesture/tombol back, ukuran 360-430dp dan tablet, keyboard menutupi input atau tidak. Desktop: resize ke ukuran minimum dan lebar, cek menu/shortcut dan state window setelah restart.
+3. Jalankan alur utama dan periksa log runtime.
+
+Ulangi perbaikan sampai lolos checklist di `SKILL.md`.
+
+## 12. Mobile dan desktop: slop yang sering lolos
+
+- **Mobile sebagai web mini** — font kecil, tombol rapat, hover-only, tabel lebar, bottom tab yang tidak berpindah layar. Ganti dengan list/detail, komponen native, target sentuh 44-48dp, safe area, dan navigation stack.
+- **Desktop sebagai web dalam kotak** — tanpa menu, shortcut, dialog file, atau state window. Perlakukan sebagai app desktop: window bisa di-resize, `Ctrl/Cmd+S`/`Z`/`F` bekerja, ukuran/posisi diingat.
+- **Semua platform identik** — bottom tab bar dipaksa di desktop atau sidebar desktop di ponsel. Identitas visual sama, tetapi pola navigasi dan input mengikuti platform.
+- **Data hilang saat app ditutup/di-refresh** — simpan draft dan data di penyimpanan platform yang tepat; token sensitif di penyimpanan aman, bukan teks biasa.
+- **Izin dan perilaku native diabaikan** — minta izin saat dibutuhkan dengan alasan, tangani penolakan, dan hormati pengaturan kurangi gerakan.

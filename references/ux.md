@@ -46,7 +46,7 @@ Aturan:
 - Item utama navigasi maksimal 5-7. Nama memakai kata yang dicari user, bukan jargon internal.
 - Posisi aktif selalu terlihat (surface step + teks lebih kuat, bukan glow atau gradient).
 - Detail item punya jalan kembali yang jelas; breadcrumb hanya kalau kedalaman lebih dari dua.
-- **URL dan state itu nyata.** Filter, tab, pencarian, halaman detail, dan halaman aktif harus tercermin di URL atau state yang bisa di-restore. Refresh, tombol back, dan share link tidak boleh melempar user ke awal atau menampilkan data yang salah.
+- **URL, route, dan state itu nyata.** Filter, tab, pencarian, halaman detail, dan layar aktif harus tercermin di URL/route atau state yang bisa di-restore. Refresh, tombol back, share/deep link, atau membuka ulang app tidak boleh melempar user ke awal atau menampilkan data yang salah.
 - Tab tidak boleh hanya mengganti highlight; kontennya harus benar-benar berpindah dan bisa di-bookmark bila penting.
 - Navigasi mobile memakai pola yang dikenali (tab bawah untuk 3-5 tujuan utama, drawer untuk sisanya), bukan menu yang disembunyikan tanpa petunjuk.
 
@@ -112,9 +112,11 @@ Setiap layar dan komponen interaktif perlu jawaban untuk state ini:
 - Tidak ada fungsi yang hanya bisa diakses dengan hover.
 - Elemen sentuh minimal 40-44px dengan jarak yang cukup antar target.
 - Modal/drawer: fokus masuk saat dibuka, terkurung di dalamnya, `Esc` menutup, fokus kembali ke pemicu.
-- Alur utama bisa diselesaikan tanpa mouse; focus ring terlihat di semua elemen interaktif.
+- Alur utama bisa diselesaikan tanpa mouse di web/desktop; focus ring terlihat di semua elemen interaktif.
+- Di desktop, menu dan shortcut standar bekerja, fokus tidak terperangkap, dan window bisa di-resize tanpa merusak alur.
+- Di mobile, tombol/gesture back, safe area, dan rotasi bekerja tanpa kehilangan isian.
 - Status tidak disampaikan lewat warna saja; tambahkan ikon/teks.
-- Mode gelap/terang tetap menjaga kontras; hormati `prefers-reduced-motion` dan zoom browser.
+- Mode gelap/terang tetap menjaga kontras; hormati pengaturan kurangi gerakan (`prefers-reduced-motion`, Reduce Motion, animator duration) dan zoom/ukuran teks sistem.
 - Keyboard shortcut boleh ada di app padat, tapi semua aksi tetap tersedia lewat UI yang terlihat.
 
 ## 9. Microcopy UX
@@ -160,8 +162,9 @@ Uji sendiri alur utama dengan skenario ini sebelum menyerahkan:
 7. **Pencarian/filter kosong** — bedakan dari empty pertama kali, sediakan tombol reset.
 8. **Aksi destruktif** — batalkan di tengah jalan; data tidak berubah; kalau jadi, ada undo atau konfirmasi yang jelas.
 9. **Keyboard saja** — Tab melalui seluruh alur utama termasuk membuka/menutup modal dan mengirim form.
-10. **Mobile 390px** — aksi utama terjangkau, tidak ada scroll horizontal, tidak ada teks terpotong, target sentuh cukup.
+10. **Layar kecil (web 390px, ponsel 360-430dp)** — aksi utama terjangkau, tidak ada scroll horizontal, tidak ada teks terpotong, target sentuh cukup.
 11. **Zoom 200% / teks diperbesar** — konten tetap bisa dibaca dan dioperasikan.
+12. **Desktop** — resize window ke ukuran minimum dan lebar, jalankan alur utama dengan keyboard saja, restart untuk cek data dan state window.
 
 ## 12. Definisi selesai UX
 
@@ -173,5 +176,5 @@ Uji sendiri alur utama dengan skenario ini sebelum menyerahkan:
 - [ ] Semua form punya label terlihat, validasi manusiawi, data tidak hilang saat gagal, dan perlindungan double submit
 - [ ] Aksi destruktif memakai undo atau konfirmasi yang proporsional
 - [ ] Setiap aksi punya umpan balik nyata; tidak ada tombol, filter, tab, atau halaman dekoratif tanpa fungsi
-- [ ] Alur utama lolos skenario verifikasi 1-11 pada 390px dan desktop, termasuk keyboard saja
+- [ ] Alur utama lolos skenario verifikasi 1-12 pada ponsel, tablet, dan desktop sesuai platform target, termasuk keyboard di web/desktop
 - [ ] Semua microcopy menyebut masalah, akibat, dan langkah berikutnya dengan bahasa user
