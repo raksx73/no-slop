@@ -44,32 +44,6 @@ git clone https://github.com/Rakha335/crafted-app.git ".opencode\skills\crafted-
 
 Setelah menambah atau mengubah skill, restart opencode/tool terkait agar ter-load. Untuk menyalin isi repo yang sudah ada, cukup copy `SKILL.md` dan folder `references/`.
 
-## Pemakaian
-
-Skill aktif otomatis saat kamu meminta pembuatan aplikasi atau website dari nol. Skill ini tidak terikat platform maupun domain tertentu. Contoh prompt (hanya ilustrasi):
-
-- "Buat website untuk aplikasi saya"
-- "Bikin aplikasi web pakai Next.js"
-- "Buat aplikasi mobile pakai Flutter"
-- "Buat aplikasi desktop pakai Tauri"
-- "Buat landing page untuk produk saya"
-- "Buat dashboard untuk aplikasi saya"
-
-Skill juga bisa dipanggil eksplisit lewat nama `crafted-app`.
-
-### Yang dikerjakan
-
-1. **Baca konteks dan stack** — ikuti framework, library, pola proyek, dan platform target (web/mobile/desktop); jangan tambah dependensi yang tidak perlu.
-2. **Tentukan arah** — lima baris: produk, karakter, dunia, momen, signature.
-3. **Rancang UX** — satu pengguna, satu pekerjaan utama, primary flow terpendek, arsitektur informasi, state matrix, dan form yang manusiawi.
-4. **Tetapkan token** — spacing 4px/4dp, satu neutral ramp, tiga peran teks, satu accent, tipe dan motion terbatas.
-5. **Tulis copy dan konten** — spesifik, tanpa hype, tanpa greeting palsu, mock data masuk akal.
-6. **Susun layout sesuai platform** — proporsi app nyata, hero landing yang utuh, chart sesuai data, state lengkap, adaptif di ponsel/tablet/desktop.
-7. **Visual dan kode** — visual yang menjelaskan produk, interaksi nyata, aksesibel, perilaku native platform, tanpa kode mati atau fitur palsu.
-8. **Verifikasi** — typecheck/analyze, lint, build, test, jalankan alur UX di platform target (browser/emulator/desktop), lalu checklist akhir.
-
-Untuk merombak layar lama yang sudah terlanjur slop, gunakan skill pendamping `unslop` (kalau tersedia di environment-mu). Kalau tidak ada, abaikan baris rujukan tersebut.
-
 ## Lisensi
 
 MIT
