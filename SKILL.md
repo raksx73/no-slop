@@ -1,10 +1,10 @@
 ---
-name: handcrafted
+name: no-slop
 description: Membangun website, aplikasi web, aplikasi mobile (React Native, Flutter, native), aplikasi desktop (Electron, Tauri, native), atau fitur baru dari nol agar hasilnya terasa dirancang manusia dan tidak terlihat AI-generated. Gunakan saat user minta "buat website", "buat aplikasi", "buat aplikasi mobile", "buat aplikasi desktop", "scaffold app", "create a site/app", atau meminta halaman, layar, komponen, dan fitur baru, walaupun tidak menyebut AI slop. Mencakup arah produk, UX dan alur pengguna, token desain, copy, layout per platform, visual, state, kualitas kode, dan audit zero-slop wajib. Untuk merombak layar yang sudah ada dan sudah slop, gunakan skill unslop.
 license: MIT
 ---
 
-# Handcrafted
+# No Slop
 
 Skill ini berlaku untuk website, aplikasi web, aplikasi mobile, dan aplikasi desktop, untuk semua jenis aplikasi dan domain. Semua contoh di skill ini hanya ilustrasi, bukan batasan. Prinsip desain dan UX-nya sama; detail teknis mengikuti platform masing-masing (lihat [references/platforms.md](references/platforms.md)).
 

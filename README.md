@@ -1,4 +1,4 @@
-# handcrafted
+# no-slop
 
 Agent Skill untuk membangun website, aplikasi web, aplikasi mobile, dan aplikasi desktop dari nol yang terasa dirancang manusia, bukan AI slop.
 
@@ -17,21 +17,21 @@ Skill ini mengganti kebiasaan template AI (gradien ungu-biru, emoji sebagai ikon
 
 ## Instalasi
 
-Formatnya standar Agent Skills (`SKILL.md` + frontmatter), jadi bisa dipakai di opencode maupun tool lain yang mendukungnya. Clone repo ini ke folder skill dengan nama `handcrafted`.
+Formatnya standar Agent Skills (`SKILL.md` + frontmatter), jadi bisa dipakai di opencode maupun tool lain yang mendukungnya. Clone repo ini ke folder skill dengan nama `no-slop`.
 
 **opencode — global (semua proyek):**
 
 ```powershell
-git clone https://github.com/raksx73/handcrafted.git "$HOME\.config\opencode\skills\handcrafted"
+git clone https://github.com/raksx73/no-slop.git "$HOME\.config\opencode\skills\no-slop"
 ```
 
 **opencode — per proyek:**
 
 ```powershell
-git clone https://github.com/raksx73/handcrafted.git ".opencode\skills\handcrafted"
+git clone https://github.com/raksx73/no-slop.git ".opencode\skills\no-slop"
 ```
 
-**Claude Code / agent lain:** taruh di `~/.claude/skills/handcrafted` atau `~/.agents/skills/handcrafted`.
+**Claude Code / agent lain:** taruh di `~/.claude/skills/no-slop` atau `~/.agents/skills/no-slop`.
 
 **Folder custom:** daftarkan lokasinya di `opencode.json`:
 
