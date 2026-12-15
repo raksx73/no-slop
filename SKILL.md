@@ -6,7 +6,7 @@ license: MIT
 
 # Crafted App
 
-Skill ini berlaku untuk website, aplikasi web, aplikasi mobile, dan aplikasi desktop. Prinsip desain dan UX-nya sama; detail teknis mengikuti platform masing-masing (lihat [references/platforms.md](references/platforms.md)).
+Skill ini berlaku untuk website, aplikasi web, aplikasi mobile, dan aplikasi desktop, untuk domain apa pun (produktivitas, keuangan, e-commerce, edukasi, kesehatan, travel, tool internal, dan lainnya). Semua contoh di skill ini hanya ilustrasi, bukan batasan domain. Prinsip desain dan UX-nya sama; detail teknis mengikuti platform masing-masing (lihat [references/platforms.md](references/platforms.md)).
 
 AI slop terjadi karena model mengambil jalan pintas yang sama terus-menerus: gradien ungu-biru, emoji sebagai ikon, copy hype, mock data palsu, layout template, dan kode yang baru jalan di satu layar. Skill ini mengganti jalan pintas itu dengan keputusan yang punya alasan, sejak baris pertama.
 

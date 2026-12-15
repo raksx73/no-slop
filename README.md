@@ -46,13 +46,13 @@ Setelah menambah atau mengubah skill, restart opencode/tool terkait agar ter-loa
 
 ## Pemakaian
 
-Skill aktif otomatis saat kamu meminta pembuatan aplikasi atau website dari nol, misalnya:
+Skill aktif otomatis saat kamu meminta pembuatan aplikasi atau website dari nol. Skill ini tidak terikat domain tertentu — berlaku untuk produktivitas, keuangan, e-commerce, edukasi, kesehatan, travel, komunitas, tool internal, dan sebagainya. Contoh prompt (hanya ilustrasi):
 
 - "Buat landing page untuk aplikasi kasir UMKM"
 - "Bikin dashboard monitoring server pakai Next.js"
 - "Scaffold aplikasi todo dengan React dan simpan datanya di localStorage"
-- "Buat aplikasi catatan stok pakai Flutter untuk Android"
-- "Bikin aplikasi desktop markdown viewer pakai Tauri"
+- "Buat aplikasi pemesanan tiket konser pakai Flutter untuk Android"
+- "Bikin aplikasi desktop manajemen proyek pakai Tauri"
 - "Buat halaman pengaturan akun untuk web app ini"
 
 Skill juga bisa dipanggil eksplisit lewat nama `crafted-app`.
