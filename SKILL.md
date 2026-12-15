@@ -1,10 +1,10 @@
 ---
-name: no-ai-slop
+name: crafted-ui
 description: Membangun website, landing page, dashboard, aplikasi web, atau fitur UI baru dari nol agar hasilnya terasa dirancang manusia dan tidak terlihat AI-generated. Gunakan saat user minta "buat website", "buat aplikasi", "bikin landing page", "buat dashboard", "scaffold app", "create a site/app", atau meminta halaman, komponen, dan fitur baru, walaupun tidak menyebut AI slop. Mencakup arah produk, token desain, copy, layout, visual, state, dan kualitas kode. Untuk merombak layar yang sudah ada dan sudah slop, gunakan skill unslop.
 license: MIT
 ---
 
-# No AI Slop
+# Crafted UI
 
 AI slop terjadi karena model mengambil jalan pintas yang sama terus-menerus: gradien ungu-biru, emoji sebagai ikon, copy hype, mock data palsu, layout template, dan kode yang baru jalan di satu layar. Skill ini mengganti jalan pintas itu dengan keputusan yang punya alasan, sejak baris pertama.
 

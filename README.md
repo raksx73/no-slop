@@ -1,4 +1,4 @@
-# no-ai-slop
+# crafted-ui
 
 Agent Skill untuk membangun website, landing page, dashboard, dan aplikasi web dari nol yang terasa dirancang manusia, bukan AI slop.
 
@@ -14,21 +14,21 @@ Skill ini mengganti kebiasaan template AI (gradien ungu-biru, emoji sebagai ikon
 
 ## Instalasi
 
-Formatnya standar Agent Skills (`SKILL.md` + frontmatter), jadi bisa dipakai di opencode maupun tool lain yang mendukungnya. Clone repo ini ke folder skill dengan nama `no-ai-slop`.
+Formatnya standar Agent Skills (`SKILL.md` + frontmatter), jadi bisa dipakai di opencode maupun tool lain yang mendukungnya. Clone repo ini ke folder skill dengan nama `crafted-ui`.
 
 **opencode — global (semua proyek):**
 
 ```powershell
-git clone https://github.com/Rakha335/no-ai-slop.git "$HOME\.config\opencode\skills\no-ai-slop"
+git clone https://github.com/Rakha335/crafted-ui.git "$HOME\.config\opencode\skills\crafted-ui"
 ```
 
 **opencode — per proyek:**
 
 ```powershell
-git clone https://github.com/Rakha335/no-ai-slop.git ".opencode\skills\no-ai-slop"
+git clone https://github.com/Rakha335/crafted-ui.git ".opencode\skills\crafted-ui"
 ```
 
-**Claude Code / agent lain:** taruh di `~/.claude/skills/no-ai-slop` atau `~/.agents/skills/no-ai-slop`.
+**Claude Code / agent lain:** taruh di `~/.claude/skills/crafted-ui` atau `~/.agents/skills/crafted-ui`.
 
 **Folder custom:** daftarkan lokasinya di `opencode.json`:
 
@@ -51,7 +51,7 @@ Skill aktif otomatis saat kamu meminta pembuatan UI dari nol, misalnya:
 - "Scaffold aplikasi todo dengan React dan simpan datanya di localStorage"
 - "Buat halaman pengaturan akun untuk web app ini"
 
-Skill juga bisa dipanggil eksplisit lewat nama `no-ai-slop`.
+Skill juga bisa dipanggil eksplisit lewat nama `crafted-ui`.
 
 ### Yang dikerjakan
 
