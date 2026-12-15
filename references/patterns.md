@@ -2,51 +2,7 @@
 
 Contoh konkret untuk hal-hal yang paling sering salah. Contoh kode di bawah memakai web/React/Tailwind; prinsipnya berlaku sama di React Native, Flutter, Electron, Tauri, dan toolkit native. Untuk detail per platform, baca [platforms.md](platforms.md).
 
-## 1. Hero landing page
-
-**Slop**
-
-```html
-<section class="min-h-screen flex flex-col items-center justify-center text-center bg-gradient-to-br from-purple-600 via-indigo-500 to-blue-500">
-  <div class="absolute w-96 h-96 bg-purple-500 rounded-full blur-3xl opacity-50"></div>
-  <span class="badge">🚀 New: AI-powered!</span>
-  <h1 class="text-6xl font-extrabold bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent">
-    Supercharge Your Workflow ✨
-  </h1>
-  <p class="text-purple-100">Seamlessly unlock the power of AI to revolutionize everything.</p>
-  <button class="px-8 py-4 rounded-full bg-white text-purple-600 font-bold shadow-2xl">Get Started →</button>
-</section>
-```
-
-Masalah: gradien, glow, blob, emoji, copy hype tanpa isi, CTA generik, tidak ada produk yang ditunjukkan.
-
-**Benar**
-
-```html
-<header class="nav">
-  <a class="wordmark" href="/">Nama Produk</a>
-  <nav>…link nyata…</nav>
-  <a class="text-link" href="/login">Masuk</a>
-  <a class="button button-primary" href="/signup">Coba gratis</a>
-</header>
-
-<section class="hero">
-  <div class="hero-copy">
-    <h1>Catatan operasional yang siap dipakai besok pagi</h1>
-    <p>Ubah log shift malam jadi ringkasan terstruktur. Tetap di komputer Anda, tanpa perintah manual.</p>
-    <a class="button button-primary">Mulai mencatat</a>
-    <a class="button button-secondary">Lihat contoh laporan</a>
-  </div>
-  <figure class="hero-preview"><!-- preview produk nyata, data masuk akal --></figure>
-</section>
-```
-
-- Satu scene atau split asimetris; ruang kosong untuk teks memang disengaja.
-- Copy menyebut produk, untuk siapa, dan hasilnya. Tanpa kata yang bisa dipakai produk apa pun.
-- Satu primary + maksimal satu secondary action; tidak ada pill header mengambang yang tidak perlu.
-- Hero mengisi viewport tanpa pita kosong; preview produk boleh naik dari tepi bawah.
-
-## 2. Copy
+## 1. Copy
 
 | Slop | Ganti dengan |
 | --- | --- |
@@ -66,7 +22,7 @@ Aturan cepat:
 - Perubahan angka selalu punya pembanding: `+12% vs bulan lalu`.
 - Setiap halaman punya judul yang menyebut konteksnya, bukan basa-basi.
 
-## 3. Stat card
+## 2. Stat card
 
 **Slop**: ikon ungu dalam lingkaran, label uppercase kecil, angka `$123,456`, sparkline hiasan, badge `+24% 🚀`, shadow menyala.
 
@@ -84,7 +40,7 @@ Aturan cepat:
 - Angka dan label sejajar dengan card lain di barisnya.
 - Kalau kartu perlu objek nyata (misalnya kartu kredit di samping total pengeluaran), bangun objeknya di kode dengan material dan bayangan netral.
 
-## 4. Chart
+## 3. Chart
 
 - Pilih bentuk dari jenis data: tren → line, perbandingan → bar, proporsi → stacked bar atau daftar berbar, target → progress bar.
 - Satu chart utama jelas paling besar. Chart kedua seukuran menandakan belum ada prioritas.
@@ -92,7 +48,7 @@ Aturan cepat:
 - Label sumbu muted, mono, tidak uppercase; grid tipis; tanpa glow.
 - Data harus bercerita (naik-turun wajar, total cocok dengan stat card), bukan noise acak.
 
-## 5. Emoji → ikon
+## 4. Emoji → ikon
 
 **Slop**: `⚡ Cepat`, `🔒 Aman`, `📈 Analitik` dengan warna berbeda-beda.
 
@@ -117,7 +73,7 @@ const items = [
 </ul>
 ```
 
-## 6. Form dan aksi async
+## 5. Form dan aksi async
 
 Setiap aksi butuh state yang jujur.
 
@@ -145,7 +101,7 @@ async function handleSubmit(e: FormEvent) {
 - Skeleton mengikuti bentuk konten (baris, card), bukan kotak abu-abu generik di mana-mana.
 - Setelah sukses, state UI benar-benar mencerminkan data baru (list bertambah, angka berubah), dan tersimpan bila halaman dimuat ulang.
 
-## 7. Motion
+## 6. Motion
 
 **Slop**
 
@@ -165,7 +121,7 @@ async function handleSubmit(e: FormEvent) {
 - Satu easing dan sedikit durasi di seluruh aplikasi.
 - Hormati `prefers-reduced-motion`.
 
-## 8. Tombol dan link mati
+## 7. Tombol dan link mati
 
 **Slop**
 
@@ -177,7 +133,7 @@ async function handleSubmit(e: FormEvent) {
 
 **Benar**: tombol menjalankan aksi nyata (unduh file, buka dialog, pindah halaman), link menuju tujuan nyata, setiap input punya `<label>` atau `aria-label` yang terlihat/terhubung, dan fitur yang belum ada tidak ditampilkan seolah jadi.
 
-## 9. Kode: bau yang perlu dicek
+## 8. Kode: bau yang perlu dicek
 
 - Abstraksi atau folder berlapis untuk satu fitur kecil; file raksasa berisi semuanya dalam satu komponen.
 - `any`, type assertion paksa, `@ts-ignore` tanpa alasan.
@@ -190,7 +146,7 @@ async function handleSubmit(e: FormEvent) {
 - Gambar tanpa `width`/`height` atau `aspect-ratio` sehingga layout bergeser.
 - Fetch tanpa penanganan error/loading; error mentah server ditampilkan ke user.
 
-## 10. Perintah verifikasi cepat
+## 9. Perintah verifikasi cepat
 
 Sesuaikan dengan pola file proyek. Cari sisa slop sebelum menyerahkan:
 
@@ -204,13 +160,13 @@ rg -n "Welcome back|Get Started|Supercharge|Unlock|Seamless" src
 
 Temuan tidak selalu harus dihapus (misalnya `placeholder` yang sah, gradient netral tipis di dalam satu hue), tapi setiap temuan harus punya alasan yang bisa dijelaskan.
 
-## 11. Uji tampilan dan alur (sesuai platform)
+## 10. Uji tampilan dan alur (sesuai platform)
 
 Web:
 
 1. Jalankan dev server.
 2. Ambil screenshot di lebar 1440, 768, dan 390px.
-3. Periksa: pita kosong mati, teks terpotong, elemen tumpang tindih, kontras rendah, tombol tidak sejajar, preview yang terbaca di mobile.
+3. Periksa: ruang kosong berlebihan, teks terpotong, elemen tumpang tindih, kontras rendah, tombol tidak sejajar, preview yang terbaca di mobile.
 4. Klik alur utama dan cek console bersih.
 
 Mobile/desktop:
@@ -221,7 +177,7 @@ Mobile/desktop:
 
 Ulangi perbaikan sampai lolos checklist di `SKILL.md`.
 
-## 12. Mobile dan desktop: slop yang sering lolos
+## 11. Mobile dan desktop: slop yang sering lolos
 
 - **Mobile sebagai web mini** — font kecil, tombol rapat, hover-only, tabel lebar, bottom tab yang tidak berpindah layar. Ganti dengan list/detail, komponen native, target sentuh 44-48dp, safe area, dan navigation stack.
 - **Desktop sebagai web dalam kotak** — tanpa menu, shortcut, dialog file, atau state window. Perlakukan sebagai app desktop: window bisa di-resize, `Ctrl/Cmd+S`/`Z`/`F` bekerja, ukuran/posisi diingat.

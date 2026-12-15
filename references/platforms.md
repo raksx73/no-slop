@@ -18,10 +18,9 @@ Prinsip desain dan UX di `SKILL.md` berlaku sama di semua platform. Yang berubah
 
 **Layout dan komposisi**
 
-- Landing page: hero satu komposisi utuh, scene/split asimetris, preview produk nyata, satu primary + maksimal satu secondary action.
-- App/dashboard: shell memenuhi viewport, sidebar 240-280px, konten fluid maks 1440-1600px, header 56-64px, halaman sepanjang kontennya.
+- Aplikasi web: shell memenuhi viewport, sidebar 240-280px, konten fluid maks 1440-1600px, header 56-64px, halaman sepanjang kontennya.
 - Breakpoint uji: 390px (ponsel), 768px (tablet), 1440px (desktop). Di layar kecil stack sesuai urutan baca; tabel padat berubah menjadi list/detail, bukan diperkecil.
-- Jangan mengecilkan app desktop ke kolom sempit di tengah, dan jangan membuat landing page yang hanya bisa dipahami di desktop.
+- Jangan mengecilkan app desktop ke kolom sempit di tengah, dan pastikan halaman tetap bisa dipahami di layar kecil.
 
 **Perilaku web yang wajib benar**
 
@@ -34,7 +33,7 @@ Prinsip desain dan UX di `SKILL.md` berlaku sama di semua platform. Yang berubah
 
 **Slop khas web**
 
-- Gradien ungu-biru, blob, glow, emoji di judul, copy hype, hero tanpa produk.
+- Gradien ungu-biru, blob, glow, emoji di judul, copy hype, visual tanpa kaitan dengan produk.
 - Tombol mati, `href="#"`, filter yang tidak memfilter, tab yang hanya mengganti warna.
 - Semua card sama besar, `rounded-full` di mana-mana, `transition-all` dan `hover:scale`.
 - Form tanpa label, error `Invalid input`, sukses palsu tanpa perubahan data.

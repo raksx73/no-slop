@@ -1,6 +1,6 @@
 # handcrafted
 
-Agent Skill untuk membangun website, landing page, dashboard, aplikasi web, aplikasi mobile, dan aplikasi desktop dari nol yang terasa dirancang manusia, bukan AI slop.
+Agent Skill untuk membangun website, aplikasi web, aplikasi mobile, dan aplikasi desktop dari nol yang terasa dirancang manusia, bukan AI slop.
 
 Skill ini mengganti kebiasaan template AI (gradien ungu-biru, emoji sebagai ikon, copy hype, mock data palsu, layout seragam, tombol mati) dengan alur kerja yang punya alasan: arah produk, UX dan alur pengguna, token desain, copy, layout sesuai platform, visual, state, dan kode yang benar-benar selesai.
 
@@ -12,7 +12,7 @@ Skill ini mengganti kebiasaan template AI (gradien ungu-biru, emoji sebagai ikon
 | `references/ux.md` | Kanvas UX, primary flow, arsitektur informasi, state matrix, form, undo/konfirmasi, microcopy, dan skenario verifikasi |
 | `references/platforms.md` | Panduan per platform: web, mobile (iOS/Android, React Native, Flutter, native), desktop (Electron, Tauri, native) |
 | `references/tokens.md` | Nilai awal spacing, neutral ramp, accent, tipografi, radius, motion, dan starter CSS |
-| `references/patterns.md` | Contoh konkret slop vs benar: hero, copy, stat card, chart, form, motion, kode, dan perintah verifikasi |
+| `references/patterns.md` | Contoh konkret slop vs benar: copy, kartu statistik, chart, form, motion, kode, dan perintah verifikasi |
 
 ## Instalasi
 

@@ -11,9 +11,8 @@ Skala: `4 8 12 16 20 24 32 40 48 64 80 96 128`
 - Di dalam kontrol: 4-12
 - Antar item terkait (baris list): 2-8
 - Antar grup (label ke daftar, antar card): 12-24
-- Antar seksi: 32-64; seksi landing page: 80-128
+- Antar seksi: 32-64; seksi utama halaman: 80-128
 - Tinggi baris: 32 kompak, 36 default, 40-44 sentuh
-- Hero desktop: 96-128 dari navigasi ke headline; mobile: 48-64
 
 ## Layout app
 
@@ -25,7 +24,7 @@ Skala: `4 8 12 16 20 24 32 40 48 64 80 96 128`
 
 ## Neutral ramp
 
-Pilih satu keluarga lalu pakai konsisten. Untuk app/dashboard, pakai graphite atau ramp abu-abu netral; tint dunia muncul di accent, chart, dan momen. Landing page boleh lebih ber-tint.
+Pilih satu keluarga lalu pakai konsisten. Untuk aplikasi, pakai graphite atau ramp abu-abu netral; tint dunia muncul di accent, chart, dan momen. Halaman publik boleh lebih ber-tint.
 
 ### Dark
 
@@ -78,10 +77,10 @@ Warna semantik yang menyatu dengan palet:
 | Caption, teks sekunder | 13-14 | 20 | 400 |
 | Body, item nav | 14-15 | 20-22 | 400-500 |
 | Wordmark logo | 16-18 | 1 | 500-600 |
-| Subhead hero | 18-20 | 28-30 | 400, secondary, maks ~36rem |
+| Subhead halaman | 18-20 | 28-30 | 400, secondary, maks ~36rem |
 | Angka card | 28-32 | 1 | 500, tabular |
 | Judul halaman | 28-36 | 1.15 | 400-500 |
-| Headline hero | 56-72 desktop, 36-44 mobile | 1.02-1.08 | 400-500 |
+| Headline halaman | 56-72 desktop, 36-44 mobile | 1.02-1.08 | 400-500 |
 
 Letter spacing 0 di bawah 16px; teks kecil muted boleh +0.01em. Display 40px+ boleh -0.02em, 56px+ boleh -0.03em. Jangan negative tracking di teks kecil.
 

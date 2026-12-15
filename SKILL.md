@@ -1,6 +1,6 @@
 ---
 name: handcrafted
-description: Membangun website, landing page, dashboard, aplikasi web, aplikasi mobile (React Native, Flutter, native), aplikasi desktop (Electron, Tauri, native), atau fitur baru dari nol agar hasilnya terasa dirancang manusia dan tidak terlihat AI-generated. Gunakan saat user minta "buat website", "buat aplikasi", "buat aplikasi mobile", "buat aplikasi desktop", "bikin landing page", "buat dashboard", "scaffold app", "create a site/app", atau meminta halaman, layar, komponen, dan fitur baru, walaupun tidak menyebut AI slop. Mencakup arah produk, UX dan alur pengguna, token desain, copy, layout per platform, visual, state, dan kualitas kode. Untuk merombak layar yang sudah ada dan sudah slop, gunakan skill unslop.
+description: Membangun website, aplikasi web, aplikasi mobile (React Native, Flutter, native), aplikasi desktop (Electron, Tauri, native), atau fitur baru dari nol agar hasilnya terasa dirancang manusia dan tidak terlihat AI-generated. Gunakan saat user minta "buat website", "buat aplikasi", "buat aplikasi mobile", "buat aplikasi desktop", "scaffold app", "create a site/app", atau meminta halaman, layar, komponen, dan fitur baru, walaupun tidak menyebut AI slop. Mencakup arah produk, UX dan alur pengguna, token desain, copy, layout per platform, visual, state, dan kualitas kode. Untuk merombak layar yang sudah ada dan sudah slop, gunakan skill unslop.
 license: MIT
 ---
 
@@ -58,7 +58,7 @@ Tentukan dulu bagaimana orang mencapai tujuannya, baru bentuk layarnya. Panduan 
 Mulai dari nilai di [references/tokens.md](references/tokens.md), lalu geser sesuai arah. Token yang sama bisa dipetakan ke CSS variables/Tailwind, theme Flutter, theme React Native, atau design token desktop; jangan campur dua sistem.
 
 - **Spacing** kelipatan 4px (4dp pada mobile/desktop). Skala: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128. Hal yang sama pakai ukuran sama; ruang dalam grup lebih kecil dari ruang antar grup. Tidak ada `mt-[13px]` atau `py-[11px]` asal-asalan.
-- **Neutral** satu ramp yang di-tint ke arah dunia. App dan dashboard memakai neutral abu-abu untuk surface, border, dan teks; warna tinggal di accent, chart, dan momen. Landing page boleh lebih ber-tint.
+- **Neutral** satu ramp yang di-tint ke arah dunia. Aplikasi memakai neutral abu-abu untuk surface, border, dan teks; warna tinggal di accent, chart, dan momen. Halaman publik boleh lebih ber-tint.
 - **Teks** tiga peran saja: primary, secondary, muted. Muted hanya untuk meta dan caption, tetap dekat 4.5:1.
 - **Accent** satu warna, dipakai jarang (primary action, selection, satu angka penting). Teks di atas accent mencapai kontras 4.5:1. Tidak ada hue-to-hue gradient, gradient text, colored glow, colored shadow, radial wash, atau blob di belakang konten.
 - **Border** hairline tenang, warna teks primary sekitar 8-10% opacity. Di dark theme kedalaman datang dari step surface + hairline, bukan shadow.
@@ -82,9 +82,8 @@ Panjang headline menentukan ukuran dan posisinya, jadi copy dulu.
 ### 6. Susun layout sesuai platform
 
 - **Ikuti platformnya.** Panduan per platform ada di [references/platforms.md](references/platforms.md). Mobile memakai pola ponsel (tab bar/navigation stack, safe area, back gesture), desktop memakai window, menu, dan shortcut yang wajar, web memakai layout adaptif. Jangan menaruh UI mobile yang diperbesar ke desktop atau UI web desktop yang diperkecil ke ponsel.
-- **App/dashboard (web/desktop)**: shell memenuhi viewport. Sidebar 240-280px, konten fluid dengan padding halaman 24-32, lebar maksimum sekitar 1440-1600, halaman sepanjang kontennya. Jangan mengecilkan app ke kolom sempit di tengah. Navigasi padat: baris 32-36px, gap 2-4px, ikon satu kolom, label satu baris, label seksi lebih dekat ke itemnya (24 di atas, 8 di bawah).
-- **Landing page**: hero adalah satu komposisi utuh setinggi viewport tanpa pita kosong mati. Pilihan terkuat: scene image lebar dengan ruang kosong untuk headline di satu sisi dan preview produk naik dari tepi bawah; alternatifnya split asimetris (teks satu sisi, visual minimal setengah lebar). Stacked-center hanya untuk hero pendek tanpa visual, dan headline panjang selalu rata kiri. Satu primary action + maksimal satu secondary action. Navigasi tenang: logo, link yang perlu, satu tombol; `Log in` sebagai tautan teks.
-- Tampilkan produknya: preview nyata yang dibangun dengan kode dan data masuk akal (layar utama, satu card kunci, hasil yang dihasilkan), bukan placeholder berlabel atau kartu kosong. Untuk dashboard, momen datang dari chart yang digambar rapi, angka yang ditata bagus, dan konten nyata.
+- **Aplikasi web/desktop**: shell memenuhi viewport. Sidebar 240-280px, konten fluid dengan padding halaman 24-32, lebar maksimum sekitar 1440-1600, halaman sepanjang kontennya. Jangan mengecilkan app ke kolom sempit di tengah. Navigasi padat: baris 32-36px, gap 2-4px, ikon satu kolom, label satu baris, label seksi lebih dekat ke itemnya (24 di atas, 8 di bawah).
+- Tampilkan produknya: preview nyata yang dibangun dengan kode dan data masuk akal (layar utama, satu card kunci, hasil yang dihasilkan), bukan placeholder berlabel atau kartu kosong. Momen datang dari data nyata yang ditata bagus (angka, chart, daftar) dan konten nyata.
 - **Chart** dipilih sesuai data: tren = line, perbandingan = bar, proporsi = satu stacked bar atau daftar berbar, target = progress bar. Satu chart utama mendominasi; blok data kedua berupa daftar atau tabel, bukan chart seukuran. Satu accent untuk hal penting; sisanya step neutral. Grid dan label muted, mono. Jangan pelangi dalam satu seri, jangan bar menyala, jangan data noise.
 - **Stat card** berisi label, angka besar, dan perubahan dengan pembanding (`+12% vs bulan lalu`). Tanpa sparkline, ikon hiasan, atau mini bar.
 - **Variasi ritme**: jangan semua card sama lebar dan sama isi. Gabungkan stat ringkas, chart lebar, list sempit.
@@ -94,8 +93,8 @@ Panjang headline menentukan ukuran dan posisinya, jadi copy dulu.
 ### 7. Visual: sedikit tapi berarti
 
 - Hapus filler: blob mengilap, orb, nebula, kubus melayang, grid bercahaya, otak holografik, robot, dan ilustrasi stok generik yang tidak menjelaskan produk.
-- Untuk landing, visual hero harus menunjukkan sesuatu yang benar tentang produk. Kalau ada tool generate image, buat satu scene lebar dari dunia di arah tadi: subjek di satu sisi, ruang kosong tenang untuk teks, tanpa teks di dalam gambar, lalu letakkan preview produk di bawahnya. Kalau tidak ada tool, bangun preview produk di kode dan sisakan slot bersih untuk gambar.
-- Untuk app/dashboard hampir tidak perlu gambar hasil generate. Objek fisik yang relevan (kartu pembayaran, struk, tiket, perangkat) lebih bagus dibangun di kode dengan material, gradient halus, dan bayangan netral.
+- Visual yang ada harus menunjukkan sesuatu yang benar tentang produk. Kalau ada tool generate image, buat satu visual lebar dari dunia di arah tadi: subjek di satu sisi, ruang kosong tenang untuk teks, tanpa teks di dalam gambar. Kalau tidak ada tool, bangun preview produk di kode dan sisakan slot bersih untuk gambar.
+- Untuk aplikasi hampir tidak perlu gambar hasil generate. Objek fisik yang relevan (kartu pembayaran, struk, tiket, perangkat) lebih bagus dibangun di kode dengan material, gradient halus, dan bayangan netral.
 - Jangan mengganti dekorasi yang dihapus dengan dekorasi tren lain (glassmorphism, noise, neon, bento grid) sebagai hiasan.
 
 ### 8. Tulis kode yang selesai, bukan demo
@@ -126,7 +125,7 @@ Kalau build/test memang tidak bisa dijalankan di lingkungan ini, katakan terus t
 | `Welcome back, X! 👋`, exclamation, hype words | Judul kontekstual, copy faktual |
 | `Lorem ipsum`, `John Doe`, `[X]`, angka `123,456` | Data masuk akal dan konsisten |
 | Semua konten di tengah, card seragam | Split asimetris / ritme grid |
-| Landing tanpa visual produk atau cuma blob | Scene image atau preview produk nyata |
+| Visual dekoratif tanpa kaitan dengan produk | Visual yang menunjukkan produk atau preview nyata |
 | `rounded-full` di semua benda | Radius bertingkat sesuai peran |
 | `transition-all`, `hover:scale`, pulse/shimmer dekoratif | Transisi eksplisit, motion yang menjelaskan |
 | Tombol mati, `href="#"`, fitur cuma tampilan | Interaksi nyata atau hapus fiturnya |
@@ -155,7 +154,7 @@ Kalau build/test memang tidak bisa dijalankan di lingkungan ini, katakan terus t
 - [ ] Copy bebas hype, exclamation, greeting palsu, dan klaim tanpa bukti; semua mock data masuk akal
 - [ ] Tipe: maksimal dua family, weight 400-600, sentence case, angka tabular satu format
 - [ ] Radius bertingkat dan radius dalam konsisten
-- [ ] App memakai proporsi platform nyata: web/desktop tidak sempit di tengah, mobile tidak terasa seperti web diperkecil, landing hero utuh tanpa pita kosong; adaptif di ponsel, tablet, dan desktop
+- [ ] App memakai proporsi platform nyata: web/desktop tidak sempit di tengah, mobile tidak terasa seperti web diperkecil; adaptif di ponsel, tablet, dan desktop
 - [ ] Ada minimal satu momen produk yang nyata (chart rapi, preview produk, objek ber-material), bukan filler
 - [ ] Hover, focus-visible, disabled, loading, empty, dan error state ada
 - [ ] Semua kontrol terlihat benar-benar bekerja; form tervalidasi; data tersimpan bila relevan
