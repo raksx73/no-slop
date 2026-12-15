@@ -1,6 +1,6 @@
 ---
 name: crafted-ui
-description: Membangun website, landing page, dashboard, aplikasi web, atau fitur UI baru dari nol agar hasilnya terasa dirancang manusia dan tidak terlihat AI-generated. Gunakan saat user minta "buat website", "buat aplikasi", "bikin landing page", "buat dashboard", "scaffold app", "create a site/app", atau meminta halaman, komponen, dan fitur baru, walaupun tidak menyebut AI slop. Mencakup arah produk, token desain, copy, layout, visual, state, dan kualitas kode. Untuk merombak layar yang sudah ada dan sudah slop, gunakan skill unslop.
+description: Membangun website, landing page, dashboard, aplikasi web, atau fitur UI baru dari nol agar hasilnya terasa dirancang manusia dan tidak terlihat AI-generated. Gunakan saat user minta "buat website", "buat aplikasi", "bikin landing page", "buat dashboard", "scaffold app", "create a site/app", atau meminta halaman, komponen, dan fitur baru, walaupun tidak menyebut AI slop. Mencakup arah produk, UX dan alur pengguna, token desain, copy, layout, visual, state, dan kualitas kode. Untuk merombak layar yang sudah ada dan sudah slop, gunakan skill unslop.
 license: MIT
 ---
 
@@ -35,7 +35,22 @@ Kalau produk sudah punya brand asli (logo, warna, font), pertahankan dan bangun 
 
 Tunjukkan arah singkat ini ke user sebelum mulai membangun, lalu lanjut tanpa menunggu kecuali kebutuhannya memang ambigu.
 
-### 3. Tetapkan token sebelum komponen pertama
+### 3. Rancang UX sebelum UI
+
+Tentukan dulu bagaimana orang mencapai tujuannya, baru bentuk layarnya. Panduan lengkap ada di [references/ux.md](references/ux.md).
+
+- **Satu pengguna, satu pekerjaan utama.** Tulis siapa penggunanya dan apa yang harus selesai. Daftar aksi utama, aksi pendukung, dan aksi berbahaya. Jangan mengarang fitur di luar kebutuhan.
+- **Primary flow terpendek.** Tulis langkah dari titik masuk sampai tujuan selesai (`buka → cari → tambah → konfirmasi → lihat hasil`). Tiap langkah punya satu aksi jelas, bisa kembali, dan tidak meminta data yang tidak dipakai.
+- **Arsitektur informasi mengikuti tugas user.** Kelompokkan menu berdasarkan pekerjaan, bukan struktur database. Label memakai bahasa user, item utama 5-7, posisi aktif selalu terlihat. URL dan state harus nyata: refresh, back/forward, dan share tidak boleh merusak halaman.
+- **Hierarki per layar.** Satu hal terpenting menonjol: judul, aksi utama, atau angka kunci. Detail lanjutan memakai progressive disclosure (expand, drawer, halaman detail), bukan semua form dan opsi ditumpuk di depan.
+- **State matrix.** Untuk tiap layar dan komponen pikirkan: default, hover, focus-visible, pressed, disabled (dengan alasan), loading (skeleton sesuai bentuk konten), empty (first-run dan "tidak ada hasil" dibedakan), error (apa yang salah, kenapa, cara memperbaiki, tombol coba lagi), sukses (umpan balik yang terlihat), dan offline/partial bila relevan. Jangan hanya mengandalkan toast untuk hal penting.
+- **Form yang manusiawi.** Label selalu terlihat; placeholder hanya contoh, bukan pengganti label. Tipe input, `autocomplete`, dan format locale benar. Validasi saat blur atau submit (bukan menghukum setiap ketikan), pesan error di dekat field dan menjelaskan cara memperbaiki, data tidak hilang saat gagal, tombol menyebut hasil (`Simpan perubahan`, `Hapus 3 file`).
+- **Aksi destruktif proporsional.** Bisa di-undo untuk hal reversibel; minta konfirmasi yang menjelaskan akibat untuk hal permanen. Jangan dialog konfirmasi untuk aksi biasa.
+- **Umpan balik dan affordance.** Setiap aksi terlihat hasilnya dalam sekejap; async punya status jelas (teks tombol berubah, optimistic bila aman). Benda yang bisa diklik terlihat bisa diklik; link navigasi dan tombol aksi dibedakan. Jangan bergantung pada warna saja untuk menyampaikan status.
+- **Mobile dan keyboard.** Aksi utama mudah dijangkau di ponsel, tidak ada fungsi yang hanya bisa hover. Modal menjebak fokus, bisa ditutup dengan Esc, dan mengembalikan fokus. Alur utama harus bisa diselesaikan tanpa mouse.
+- **Microcopy membantu, bukan menghias.** Error menyebut masalah dan solusinya; empty state menjelaskan kenapa kosong dan memberi aksi pertama yang jelas; konfirmasi menyebut nama item dan akibatnya.
+
+### 4. Tetapkan token sebelum komponen pertama
 
 Mulai dari nilai di [references/tokens.md](references/tokens.md), lalu geser sesuai arah. Jangan campur dua sistem.
 
@@ -49,7 +64,7 @@ Mulai dari nilai di [references/tokens.md](references/tokens.md), lalu geser ses
 - **Ikon** satu set (pakai yang sudah ada di proyek, default lucide), satu ukuran 16/18px, stroke 1.5, warna mengikuti peran teks, gap ke label tetap 8-10px. Emoji tidak dipakai sebagai ikon atau dekorasi.
 - **Motion** satu easing dan sedikit durasi (feedback 120-200ms, masuk 200-320ms). Transisi warna/background/border/opacity/transform saja dan disebut eksplisit (`transition-colors`, bukan `transition-all`). Jangan animasi width, height, top, left, margin, atau blur besar. Hapus looping tanpa alasan (`animate-pulse` pada benda yang tidak live), shimmer, parallax, bouncy spring, dan `hover:scale` pada card. Hormati `prefers-reduced-motion`.
 
-### 4. Tulis konten dan copy sebelum layout
+### 5. Tulis konten dan copy sebelum layout
 
 Panjang headline menentukan ukuran dan posisinya, jadi copy dulu.
 
@@ -61,7 +76,7 @@ Panjang headline menentukan ukuran dan posisinya, jadi copy dulu.
 - Tidak ada badge `PRO`, `New ✨`, `Beta 🚀` kecuali produk benar-benar butuh; kalau perlu, jadikan teks tenang.
 - Setiap daftar punya empty state yang menjelaskan dan memberi aksi; setiap form punya pesan error yang manusiawi; setiap aksi async punya loading dan error state.
 
-### 5. Susun layout dengan proporsi nyata
+### 6. Susun layout dengan proporsi nyata
 
 - **App/dashboard**: shell memenuhi viewport. Sidebar 240-280px, konten fluid dengan padding halaman 24-32, lebar maksimum sekitar 1440-1600, halaman sepanjang kontennya. Jangan mengecilkan app ke kolom sempit di tengah. Navigasi padat: baris 32-36px, gap 2-4px, ikon satu kolom, label satu baris, label seksi lebih dekat ke itemnya (24 di atas, 8 di bawah).
 - **Landing page**: hero adalah satu komposisi utuh setinggi viewport tanpa pita kosong mati. Pilihan terkuat: scene image lebar dengan ruang kosong untuk headline di satu sisi dan preview produk naik dari tepi bawah; alternatifnya split asimetris (teks satu sisi, visual minimal setengah lebar). Stacked-center hanya untuk hero pendek tanpa visual, dan headline panjang selalu rata kiri. Satu primary action + maksimal satu secondary action. Navigasi tenang: logo, link yang perlu, satu tombol; `Log in` sebagai tautan teks.
@@ -72,14 +87,14 @@ Panjang headline menentukan ukuran dan posisinya, jadi copy dulu.
 - **Responsif**: uji 390, 768, dan 1440px. Di mobile semua stack sesuai urutan baca; preview padat disederhanakan (lebih sedikit baris/kolom), bukan diperkecil sampai tak terbaca. Tidak ada teks di bawah 11px. Elemen sentuh minimal 40-44px.
 - **State**: hover, active, focus-visible, disabled, loading (skeleton yang sesuai bentuk konten, bukan spinner di mana-mana), error, dan empty semuanya ada dan tetap di dalam palet. Focus ring keyboard terlihat jelas.
 
-### 6. Visual: sedikit tapi berarti
+### 7. Visual: sedikit tapi berarti
 
 - Hapus filler: blob mengilap, orb, nebula, kubus melayang, grid bercahaya, otak holografik, robot, dan ilustrasi stok generik yang tidak menjelaskan produk.
 - Untuk landing, visual hero harus menunjukkan sesuatu yang benar tentang produk. Kalau ada tool generate image, buat satu scene lebar dari dunia di arah tadi: subjek di satu sisi, ruang kosong tenang untuk teks, tanpa teks di dalam gambar, lalu letakkan preview produk di bawahnya. Kalau tidak ada tool, bangun preview produk di kode dan sisakan slot bersih untuk gambar.
 - Untuk app/dashboard hampir tidak perlu gambar hasil generate. Objek fisik yang relevan (kartu pembayaran, struk, tiket, perangkat) lebih bagus dibangun di kode dengan material, gradient halus, dan bayangan netral.
 - Jangan mengganti dekorasi yang dihapus dengan dekorasi tren lain (glassmorphism, noise, neon, bento grid) sebagai hiasan.
 
-### 7. Tulis kode yang selesai, bukan demo
+### 8. Tulis kode yang selesai, bukan demo
 
 - Baca file sekitar dulu dan ikuti konvensinya. Komponen kecil dan fokus; jangan abstraksi atau folder struktur sebelum ada kebutuhan nyata. Jangan meninggalkan file, import, dependensi, atau variabel mati.
 - TypeScript ketat, tanpa `any` malas. Kode jelas lebih penting daripada kode pendek yang "pintar".
@@ -89,7 +104,7 @@ Panjang headline menentukan ukuran dan posisinya, jadi copy dulu.
 - Tidak ada `TODO`, kode ter-comment, `console.log` sisa debug, atau data palsu yang menyamar sebagai backend tanpa penanda jelas. Kalau memang belum ada backend, buat lapisan data mock yang rapi dan sebutkan di laporan.
 - Performa: jangan memuat aset raksasa tanpa dimensi, hindari layout shift, jaga bundle tetap wajar.
 
-### 8. Verifikasi sebelum bilang selesai
+### 9. Verifikasi sebelum bilang selesai
 
 1. Jalankan pemeriksaan yang tersedia: install bila perlu, lalu `typecheck`, `lint`, `build`, dan `test`. Perbaiki semua error sebelum lanjut.
 2. Jalankan app dan buka di browser bila memungkinkan. Cek di 390, 768, 1440px, cek console bersih, dan klik alur utama: navigasi, form, aksi utama, state kosong/error.
@@ -110,11 +125,20 @@ Kalau build/test memang tidak bisa dijalankan di lingkungan ini, katakan terus t
 | `rounded-full` di semua benda | Radius bertingkat sesuai peran |
 | `transition-all`, `hover:scale`, pulse/shimmer dekoratif | Transisi eksplisit, motion yang menjelaskan |
 | Tombol mati, `href="#"`, fitur cuma tampilan | Interaksi nyata atau hapus fiturnya |
+| Form tanpa label, error `Invalid input`, data hilang saat gagal | Label terlihat, error spesifik di dekat field, data dipertahankan |
+| Aksi destruktif langsung jalan tanpa undo atau konfirmasi | Undo untuk yang reversibel, konfirmasi yang menjelaskan akibat |
+| Hanya state "normal"; empty/loading/error diabaikan | State matrix lengkap dengan jalur pemulihan |
 | Setup raksasa dan abstraksi untuk fitur kecil | Struktur paling sederhana yang cukup |
 
 ## Checklist akhir
 
 - [ ] Arah lima baris tertulis dan dipakai konsisten
+- [ ] Satu pengguna utama, satu pekerjaan utama, dan primary flow terpendek jelas; tidak ada langkah atau data yang tidak perlu
+- [ ] Navigasi mengikuti tugas user, posisi aktif terlihat, refresh/back tidak merusak state
+- [ ] Tiap layar punya satu fokus hierarki; detail lanjutan tidak menumpuk di depan
+- [ ] State matrix lengkap: default, loading, empty (first-run vs no-results), error dengan pemulihan, sukses
+- [ ] Form: label terlihat, validasi manusiawi di dekat field, data tidak hilang, aksi destruktif punya undo atau konfirmasi
+- [ ] Alur utama bisa diselesaikan dari state kosong sampai sukses, pakai keyboard saja, dan tetap benar setelah refresh
 - [ ] Semua spacing di grid 4px; hal yang setara punya ukuran setara; ikon, label, dan angka sejajar
 - [ ] Satu neutral ramp ber-tint, tiga peran teks, satu accent dengan kontras >= 4.5:1
 - [ ] Tidak ada hue gradient, gradient text, glow, colored shadow, atau blob
