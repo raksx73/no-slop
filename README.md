@@ -9,6 +9,7 @@ Skill ini mengganti kebiasaan template AI (gradien ungu-biru, emoji sebagai ikon
 | File | Fungsi |
 | --- | --- |
 | `SKILL.md` | Alur kerja utama, daftar terlarang, checklist akhir, dan format laporan |
+| `references/slop-signs.md` | Daftar lengkap tanda slop (visual, copy, UX, kode, platform, aksesibilitas) dan prosedur audit wajib |
 | `references/ux.md` | Kanvas UX, primary flow, arsitektur informasi, state matrix, form, undo/konfirmasi, microcopy, dan skenario verifikasi |
 | `references/platforms.md` | Panduan per platform: web, mobile (iOS/Android, React Native, Flutter, native), desktop (Electron, Tauri, native) |
 | `references/tokens.md` | Nilai awal spacing, neutral ramp, accent, tipografi, radius, motion, dan starter CSS |

@@ -1,6 +1,6 @@
 ---
 name: handcrafted
-description: Membangun website, aplikasi web, aplikasi mobile (React Native, Flutter, native), aplikasi desktop (Electron, Tauri, native), atau fitur baru dari nol agar hasilnya terasa dirancang manusia dan tidak terlihat AI-generated. Gunakan saat user minta "buat website", "buat aplikasi", "buat aplikasi mobile", "buat aplikasi desktop", "scaffold app", "create a site/app", atau meminta halaman, layar, komponen, dan fitur baru, walaupun tidak menyebut AI slop. Mencakup arah produk, UX dan alur pengguna, token desain, copy, layout per platform, visual, state, dan kualitas kode. Untuk merombak layar yang sudah ada dan sudah slop, gunakan skill unslop.
+description: Membangun website, aplikasi web, aplikasi mobile (React Native, Flutter, native), aplikasi desktop (Electron, Tauri, native), atau fitur baru dari nol agar hasilnya terasa dirancang manusia dan tidak terlihat AI-generated. Gunakan saat user minta "buat website", "buat aplikasi", "buat aplikasi mobile", "buat aplikasi desktop", "scaffold app", "create a site/app", atau meminta halaman, layar, komponen, dan fitur baru, walaupun tidak menyebut AI slop. Mencakup arah produk, UX dan alur pengguna, token desain, copy, layout per platform, visual, state, kualitas kode, dan audit zero-slop wajib. Untuk merombak layar yang sudah ada dan sudah slop, gunakan skill unslop.
 license: MIT
 ---
 
@@ -11,6 +11,8 @@ Skill ini berlaku untuk website, aplikasi web, aplikasi mobile, dan aplikasi des
 AI slop terjadi karena model mengambil jalan pintas yang sama terus-menerus: gradien ungu-biru, emoji sebagai ikon, copy hype, mock data palsu, layout template, dan kode yang baru jalan di satu layar. Skill ini mengganti jalan pintas itu dengan keputusan yang punya alasan, sejak baris pertama.
 
 Prinsipnya: **chrome dibuat tenang, satu atau dua momen dibuat kaya, dan tidak ada yang dikarang.** Fitur dan kebutuhan user tetap; yang berubah cara mewujudkannya.
+
+Target hasilnya adalah nol tanda slop. Daftar lengkap tanda slop dan prosedur audit wajib ada di [references/slop-signs.md](references/slop-signs.md); audit ini harus dijalankan sebelum melaporkan hasil.
 
 Untuk perubahan kecil (satu komponen, satu perbaikan), cukup ikuti aturan desain dan definisi selesai di bawah. Untuk halaman, website, atau aplikasi baru (web, mobile, atau desktop), jalankan seluruh alur.
 
@@ -112,9 +114,18 @@ Panjang headline menentukan ukuran dan posisinya, jadi copy dulu.
 
 1. Jalankan pemeriksaan yang tersedia untuk platformnya: install bila perlu, lalu typecheck/`analyze`, `lint`, `build`, dan `test` (contoh: web `tsc && vite build`; Flutter `flutter analyze && flutter test`; React Native `tsc` + test; desktop `cargo check`/`npm run build` + build aplikasi). Perbaiki semua error sebelum lanjut.
 2. Jalankan app di platformnya bila memungkinkan. Web: buka di browser, cek 390/768/1440px, console bersih. Mobile: emulator/perangkat atau minimal build preview, cek safe area, navigasi back, rotasi/ukuran, layar kecil. Desktop: jalankan window, resize sampai ukuran minimum, cek menu, shortcut, dan restore ukuran/posisi. Di semua platform, jalankan alur utama: navigasi, form, aksi utama, state kosong/error.
-3. Bandingkan dengan checklist di bawah, daftar terlarang di [references/patterns.md](references/patterns.md), dan konvensi platform di [references/platforms.md](references/platforms.md).
+3. **Audit zero-slop (wajib).** Telusuri seluruh hasil dengan [references/slop-signs.md](references/slop-signs.md): visual, copy, UX, kode, platform, aksesibilitas, lalu jalankan perintah verifikasi di dalamnya. Catat setiap temuan, perbaiki, dan audit ulang. Jangan lanjut ke laporan sebelum dua kali audit berturut-turut bersih.
+4. Bandingkan dengan checklist di bawah, daftar terlarang di [references/patterns.md](references/patterns.md), dan konvensi platform di [references/platforms.md](references/platforms.md).
 
-Kalau build/test memang tidak bisa dijalankan di lingkungan ini, katakan terus terang di laporan dan sebutkan apa yang belum terverifikasi.
+Kalau build/test memang tidak bisa dijalankan di lingkungan ini, katakan terus terang di laporan dan sebutkan apa yang belum terverifikasi. Jangan pernah mengklaim "selesai" atau "bebas slop" jika masih ada temuan yang belum diperbaiki atau diverifikasi.
+
+## Gerbang zero-slop
+
+- Temuan di [references/slop-signs.md](references/slop-signs.md) harus **nol** sebelum laporan akhir.
+- Tombol mati, fitur kosong, data yang hilang setelah refresh/restart, error mentah, build/test gagal, atau state yang tidak ditangani berarti hasil **belum selesai** — perbaiki dulu, jangan dilaporkan sebagai selesai.
+- Kalau ada batasan nyata (misalnya aset atau backend belum tersedia), tulis jelas di laporan apa yang belum ada dan apa dampaknya; jangan menutupinya dengan data atau fitur palsu.
+- Ragu apakah sesuatu slop? Tanya: "keputusan ini punya alasan dari produk ini, atau cuma ikut kebiasaan template?" Kalau tidak ada alasan, hapus atau ganti.
+- Lebih baik sederhana, benar, dan berfungsi daripada heboh tapi setengah jadi.
 
 ## Daftar terlarang (ringkas)
 
@@ -160,6 +171,7 @@ Kalau build/test memang tidak bisa dijalankan di lingkungan ini, katakan terus t
 - [ ] Semua kontrol terlihat benar-benar bekerja; form tervalidasi; data tersimpan bila relevan
 - [ ] Aksesibel sesuai platform: semantik/label/alt, urutan fokus dan navigasi keyboard, kontras, reduced motion, target sentuh, safe area
 - [ ] `typecheck`/`analyze`, `lint`, `build`, `test` lulus (atau ketidakmampuannya dilaporkan jujur)
+- [ ] Audit zero-slop di `references/slop-signs.md` dijalankan dua kali berturut-turut dan bersih
 - [ ] Uji template: kalau nama produk diganti produk lain, apakah layar ini masih cocok? Kalau ya, pertajam arah, copy, visual, dan signature-nya
 
 ## Laporan akhir
