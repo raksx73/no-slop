@@ -1,4 +1,4 @@
-# crafted-app
+# crafted
 
 Agent Skill untuk membangun website, landing page, dashboard, aplikasi web, aplikasi mobile, dan aplikasi desktop dari nol yang terasa dirancang manusia, bukan AI slop.
 
@@ -16,21 +16,21 @@ Skill ini mengganti kebiasaan template AI (gradien ungu-biru, emoji sebagai ikon
 
 ## Instalasi
 
-Formatnya standar Agent Skills (`SKILL.md` + frontmatter), jadi bisa dipakai di opencode maupun tool lain yang mendukungnya. Clone repo ini ke folder skill dengan nama `crafted-app`.
+Formatnya standar Agent Skills (`SKILL.md` + frontmatter), jadi bisa dipakai di opencode maupun tool lain yang mendukungnya. Clone repo ini ke folder skill dengan nama `crafted`.
 
 **opencode — global (semua proyek):**
 
 ```powershell
-git clone https://github.com/Rakha335/crafted-app.git "$HOME\.config\opencode\skills\crafted-app"
+git clone https://github.com/raksx73/crafted.git "$HOME\.config\opencode\skills\crafted"
 ```
 
 **opencode — per proyek:**
 
 ```powershell
-git clone https://github.com/Rakha335/crafted-app.git ".opencode\skills\crafted-app"
+git clone https://github.com/raksx73/crafted.git ".opencode\skills\crafted"
 ```
 
-**Claude Code / agent lain:** taruh di `~/.claude/skills/crafted-app` atau `~/.agents/skills/crafted-app`.
+**Claude Code / agent lain:** taruh di `~/.claude/skills/crafted` atau `~/.agents/skills/crafted`.
 
 **Folder custom:** daftarkan lokasinya di `opencode.json`:
 

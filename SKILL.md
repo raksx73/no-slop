@@ -1,10 +1,10 @@
 ---
-name: crafted-app
+name: crafted
 description: Membangun website, landing page, dashboard, aplikasi web, aplikasi mobile (React Native, Flutter, native), aplikasi desktop (Electron, Tauri, native), atau fitur baru dari nol agar hasilnya terasa dirancang manusia dan tidak terlihat AI-generated. Gunakan saat user minta "buat website", "buat aplikasi", "buat aplikasi mobile", "buat aplikasi desktop", "bikin landing page", "buat dashboard", "scaffold app", "create a site/app", atau meminta halaman, layar, komponen, dan fitur baru, walaupun tidak menyebut AI slop. Mencakup arah produk, UX dan alur pengguna, token desain, copy, layout per platform, visual, state, dan kualitas kode. Untuk merombak layar yang sudah ada dan sudah slop, gunakan skill unslop.
 license: MIT
 ---
 
-# Crafted App
+# Crafted
 
 Skill ini berlaku untuk website, aplikasi web, aplikasi mobile, dan aplikasi desktop, untuk semua jenis aplikasi dan domain. Semua contoh di skill ini hanya ilustrasi, bukan batasan. Prinsip desain dan UX-nya sama; detail teknis mengikuti platform masing-masing (lihat [references/platforms.md](references/platforms.md)).
 
