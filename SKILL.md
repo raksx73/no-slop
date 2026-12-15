@@ -1,0 +1,137 @@
+---
+name: no-ai-slop
+description: Membangun website, landing page, dashboard, aplikasi web, atau fitur UI baru dari nol agar hasilnya terasa dirancang manusia dan tidak terlihat AI-generated. Gunakan saat user minta "buat website", "buat aplikasi", "bikin landing page", "buat dashboard", "scaffold app", "create a site/app", atau meminta halaman, komponen, dan fitur baru, walaupun tidak menyebut AI slop. Mencakup arah produk, token desain, copy, layout, visual, state, dan kualitas kode. Untuk merombak layar yang sudah ada dan sudah slop, gunakan skill unslop.
+license: MIT
+---
+
+# No AI Slop
+
+AI slop terjadi karena model mengambil jalan pintas yang sama terus-menerus: gradien ungu-biru, emoji sebagai ikon, copy hype, mock data palsu, layout template, dan kode yang baru jalan di satu layar. Skill ini mengganti jalan pintas itu dengan keputusan yang punya alasan, sejak baris pertama.
+
+Prinsipnya: **chrome dibuat tenang, satu atau dua momen dibuat kaya, dan tidak ada yang dikarang.** Fitur dan kebutuhan user tetap; yang berubah cara mewujudkannya.
+
+Untuk perubahan kecil (satu komponen, satu perbaikan), cukup ikuti aturan desain dan definisi selesai di bawah. Untuk halaman, website, atau aplikasi baru, jalankan seluruh alur.
+
+## Alur kerja
+
+### 1. Baca konteks dan stack dulu
+
+- Periksa struktur proyek, `package.json`, dan 2-3 file tetangga sebelum menulis apa pun. Ikuti framework, styling, library ikon, penamaan, dan pola yang sudah ada.
+- Jangan menambah library untuk hal yang sudah bisa dikerjakan stack yang ada. Jangan memasang dependensi yang tidak dipakai.
+- Proyek kosong? Pilih yang paling sederhana yang memenuhi kebutuhan: HTML/CSS/JS untuk situs statis, Vite/Next untuk app, dan seterusnya. Hindari setup besar untuk kebutuhan kecil.
+- Cek script yang tersedia (`dev`, `build`, `lint`, `typecheck`, `test`) dan pakai itu untuk verifikasi nanti.
+
+### 2. Tentukan arah sebelum menulis UI
+
+Tulis lima baris pendek, turunkan dari produknya, bukan dari tren:
+
+- **Produk** — apa yang dilakukan dan untuk siapa, satu kalimat.
+- **Karakter** — dua atau tiga kata konkret, misalnya `tenang, presisi, sedikit hangat` atau `cepat, teknis, jenaka`. Kata `clean`, `modern`, `minimal`, `sleek`, `premium` tidak boleh dipakai karena cocok untuk semua template.
+- **Dunia** — tempat atau material asal produk: kertas dan tinta untuk catatan, instrumen dan shift malam untuk monitoring, peta dan cahaya jendela untuk travel. Dunia menentukan tint neutral, accent, dan visual.
+- **Momen** — satu atau dua tempat layar boleh kaya warna, material, atau detail: objek render di dalam preview, chart yang tiap warnanya bermakna, objek dari dunia produk di samping konten.
+- **Signature** — satu detail kecil yang hanya cocok untuk produk ini dan dipakai konsisten: titik status live, keycap, garis rute, underline tangan, dan sebagainya.
+
+Kalau produk sudah punya brand asli (logo, warna, font), pertahankan dan bangun arah di sekitarnya. Gradien ungu-biru, sparkle, dan glow tetap slop walaupun ada di logo, kecuali user bilang itu memang brand.
+
+Tunjukkan arah singkat ini ke user sebelum mulai membangun, lalu lanjut tanpa menunggu kecuali kebutuhannya memang ambigu.
+
+### 3. Tetapkan token sebelum komponen pertama
+
+Mulai dari nilai di [references/tokens.md](references/tokens.md), lalu geser sesuai arah. Jangan campur dua sistem.
+
+- **Spacing** kelipatan 4px. Skala: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128. Hal yang sama pakai ukuran sama; ruang dalam grup lebih kecil dari ruang antar grup. Tidak ada `mt-[13px]` atau `py-[11px]` asal-asalan.
+- **Neutral** satu ramp yang di-tint ke arah dunia. App dan dashboard memakai neutral abu-abu untuk surface, border, dan teks; warna tinggal di accent, chart, dan momen. Landing page boleh lebih ber-tint.
+- **Teks** tiga peran saja: primary, secondary, muted. Muted hanya untuk meta dan caption, tetap dekat 4.5:1.
+- **Accent** satu warna, dipakai jarang (primary action, selection, satu angka penting). Teks di atas accent mencapai kontras 4.5:1. Tidak ada hue-to-hue gradient, gradient text, colored glow, colored shadow, radial wash, atau blob di belakang konten.
+- **Border** hairline tenang, warna teks primary sekitar 8-10% opacity. Di dark theme kedalaman datang dari step surface + hairline, bukan shadow.
+- **Radius** bertingkat: kontrol 8-10, card 12-16, panel 14-20, keycap/tag 4-6. Radius dalam = radius luar − padding, minimal 4. Tidak semua benda jadi pill.
+- **Tipe** satu family untuk UI, opsional satu partner (display untuk headline besar atau mono untuk angka/meta). Weight 400 dan 500, 600 langka. Hierarki dari ukuran dan warna, bukan ketebalan. Sentence case; tidak ada label `UPPERCASE` dengan tracking lebar, tidak ada italic untuk penekanan, tidak ada negative tracking di teks kecil. Angka pakai `tabular-nums` dan satu format.
+- **Ikon** satu set (pakai yang sudah ada di proyek, default lucide), satu ukuran 16/18px, stroke 1.5, warna mengikuti peran teks, gap ke label tetap 8-10px. Emoji tidak dipakai sebagai ikon atau dekorasi.
+- **Motion** satu easing dan sedikit durasi (feedback 120-200ms, masuk 200-320ms). Transisi warna/background/border/opacity/transform saja dan disebut eksplisit (`transition-colors`, bukan `transition-all`). Jangan animasi width, height, top, left, margin, atau blur besar. Hapus looping tanpa alasan (`animate-pulse` pada benda yang tidak live), shimmer, parallax, bouncy spring, dan `hover:scale` pada card. Hormati `prefers-reduced-motion`.
+
+### 4. Tulis konten dan copy sebelum layout
+
+Panjang headline menentukan ukuran dan posisinya, jadi copy dulu.
+
+- Headline menyebut apa yang produk lakukan untuk siapa, dengan kata biasa dan fakta yang memang ada. Tanpa tanda seru. Tanpa `Welcome back, Name! 👋`; judul menyebut konteksnya (`Oktober 2026`).
+- Hapus kata hype: supercharge, seamless, unlock, elevate, unleash, revolutionize, game-changing, next-gen, AI-powered, magic. Hapus slogan kosong dan kalimat yang bisa dipakai produk apa pun.
+- Label tombol menyebut aksinya: `Simpan perubahan`, bukan `Submit` atau `Get Started`. Headline, subhead, label, tombol, dan caption tidak diakhiri titik; paragraf beberapa kalimat tetap bertitik.
+- Klaim yang tidak bisa dicek (`Loved by 10,000+ teams`, `10x faster`) hanya dipakai jika user mengonfirmasi benar; kalau tidak, hapus.
+- Mock data harus masuk akal: nama orang, angka, tanggal, mata uang, dan konteks yang konsisten dengan lokasi user. Bukan `John Doe`, `Lorem ipsum`, `[Nama]`, `123,456`, atau `user@example.com` berulang. Data yang dijanjikan fitur harus benar-benar ada atau disimpan, bukan hiasan.
+- Tidak ada badge `PRO`, `New ✨`, `Beta 🚀` kecuali produk benar-benar butuh; kalau perlu, jadikan teks tenang.
+- Setiap daftar punya empty state yang menjelaskan dan memberi aksi; setiap form punya pesan error yang manusiawi; setiap aksi async punya loading dan error state.
+
+### 5. Susun layout dengan proporsi nyata
+
+- **App/dashboard**: shell memenuhi viewport. Sidebar 240-280px, konten fluid dengan padding halaman 24-32, lebar maksimum sekitar 1440-1600, halaman sepanjang kontennya. Jangan mengecilkan app ke kolom sempit di tengah. Navigasi padat: baris 32-36px, gap 2-4px, ikon satu kolom, label satu baris, label seksi lebih dekat ke itemnya (24 di atas, 8 di bawah).
+- **Landing page**: hero adalah satu komposisi utuh setinggi viewport tanpa pita kosong mati. Pilihan terkuat: scene image lebar dengan ruang kosong untuk headline di satu sisi dan preview produk naik dari tepi bawah; alternatifnya split asimetris (teks satu sisi, visual minimal setengah lebar). Stacked-center hanya untuk hero pendek tanpa visual, dan headline panjang selalu rata kiri. Satu primary action + maksimal satu secondary action. Navigasi tenang: logo, link yang perlu, satu tombol; `Log in` sebagai tautan teks.
+- Tampilkan produknya: preview nyata yang dibangun dengan kode dan data masuk akal (layar utama, satu card kunci, hasil yang dihasilkan), bukan placeholder berlabel atau kartu kosong. Untuk dashboard, momen datang dari chart yang digambar rapi, angka yang ditata bagus, dan konten nyata.
+- **Chart** dipilih sesuai data: tren = line, perbandingan = bar, proporsi = satu stacked bar atau daftar berbar, target = progress bar. Satu chart utama mendominasi; blok data kedua berupa daftar atau tabel, bukan chart seukuran. Satu accent untuk hal penting; sisanya step neutral. Grid dan label muted, mono. Jangan pelangi dalam satu seri, jangan bar menyala, jangan data noise.
+- **Stat card** berisi label, angka besar, dan perubahan dengan pembanding (`+12% vs bulan lalu`). Tanpa sparkline, ikon hiasan, atau mini bar.
+- **Variasi ritme**: jangan semua card sama lebar dan sama isi. Gabungkan stat ringkas, chart lebar, list sempit.
+- **Responsif**: uji 390, 768, dan 1440px. Di mobile semua stack sesuai urutan baca; preview padat disederhanakan (lebih sedikit baris/kolom), bukan diperkecil sampai tak terbaca. Tidak ada teks di bawah 11px. Elemen sentuh minimal 40-44px.
+- **State**: hover, active, focus-visible, disabled, loading (skeleton yang sesuai bentuk konten, bukan spinner di mana-mana), error, dan empty semuanya ada dan tetap di dalam palet. Focus ring keyboard terlihat jelas.
+
+### 6. Visual: sedikit tapi berarti
+
+- Hapus filler: blob mengilap, orb, nebula, kubus melayang, grid bercahaya, otak holografik, robot, dan ilustrasi stok generik yang tidak menjelaskan produk.
+- Untuk landing, visual hero harus menunjukkan sesuatu yang benar tentang produk. Kalau ada tool generate image, buat satu scene lebar dari dunia di arah tadi: subjek di satu sisi, ruang kosong tenang untuk teks, tanpa teks di dalam gambar, lalu letakkan preview produk di bawahnya. Kalau tidak ada tool, bangun preview produk di kode dan sisakan slot bersih untuk gambar.
+- Untuk app/dashboard hampir tidak perlu gambar hasil generate. Objek fisik yang relevan (kartu pembayaran, struk, tiket, perangkat) lebih bagus dibangun di kode dengan material, gradient halus, dan bayangan netral.
+- Jangan mengganti dekorasi yang dihapus dengan dekorasi tren lain (glassmorphism, noise, neon, bento grid) sebagai hiasan.
+
+### 7. Tulis kode yang selesai, bukan demo
+
+- Baca file sekitar dulu dan ikuti konvensinya. Komponen kecil dan fokus; jangan abstraksi atau folder struktur sebelum ada kebutuhan nyata. Jangan meninggalkan file, import, dependensi, atau variabel mati.
+- TypeScript ketat, tanpa `any` malas. Kode jelas lebih penting daripada kode pendek yang "pintar".
+- Implementasikan interaksi yang terlihat: tombol bekerja, form memvalidasi dengan pesan jelas, data tersimpan bila aplikasi mengandaikannya (state, localStorage, atau API), navigasi dan tab benar-benar berpindah. Jangan ada tombol mati atau `href="#"` yang berpura-pura jadi fitur.
+- API: tangani loading, success, error, timeout; validasi input di boundary; jangan hardcode secret; jangan menampilkan pesan error mentah dari server ke user.
+- Aksesibilitas: HTML semantik, label untuk setiap input, `alt` bermakna, tombol memakai `<button>`, urutan tab wajar, fokus tidak hilang, kontras cukup, `aria-*` hanya saat perlu.
+- Tidak ada `TODO`, kode ter-comment, `console.log` sisa debug, atau data palsu yang menyamar sebagai backend tanpa penanda jelas. Kalau memang belum ada backend, buat lapisan data mock yang rapi dan sebutkan di laporan.
+- Performa: jangan memuat aset raksasa tanpa dimensi, hindari layout shift, jaga bundle tetap wajar.
+
+### 8. Verifikasi sebelum bilang selesai
+
+1. Jalankan pemeriksaan yang tersedia: install bila perlu, lalu `typecheck`, `lint`, `build`, dan `test`. Perbaiki semua error sebelum lanjut.
+2. Jalankan app dan buka di browser bila memungkinkan. Cek di 390, 768, 1440px, cek console bersih, dan klik alur utama: navigasi, form, aksi utama, state kosong/error.
+3. Bandingkan dengan checklist di bawah dan daftar terlarang di [references/patterns.md](references/patterns.md).
+
+Kalau build/test memang tidak bisa dijalankan di lingkungan ini, katakan terus terang di laporan dan sebutkan apa yang belum terverifikasi.
+
+## Daftar terlarang (ringkas)
+
+| Jangan | Ganti dengan |
+| --- | --- |
+| Gradien ungu-biru, gradient text, glow, blob, orb | Neutral ber-tint, satu accent, satu momen nyata |
+| Emoji sebagai ikon atau dekorasi judul | Line icon satu set, satu ukuran |
+| `Welcome back, X! 👋`, exclamation, hype words | Judul kontekstual, copy faktual |
+| `Lorem ipsum`, `John Doe`, `[X]`, angka `123,456` | Data masuk akal dan konsisten |
+| Semua konten di tengah, card seragam | Split asimetris / ritme grid |
+| Landing tanpa visual produk atau cuma blob | Scene image atau preview produk nyata |
+| `rounded-full` di semua benda | Radius bertingkat sesuai peran |
+| `transition-all`, `hover:scale`, pulse/shimmer dekoratif | Transisi eksplisit, motion yang menjelaskan |
+| Tombol mati, `href="#"`, fitur cuma tampilan | Interaksi nyata atau hapus fiturnya |
+| Setup raksasa dan abstraksi untuk fitur kecil | Struktur paling sederhana yang cukup |
+
+## Checklist akhir
+
+- [ ] Arah lima baris tertulis dan dipakai konsisten
+- [ ] Semua spacing di grid 4px; hal yang setara punya ukuran setara; ikon, label, dan angka sejajar
+- [ ] Satu neutral ramp ber-tint, tiga peran teks, satu accent dengan kontras >= 4.5:1
+- [ ] Tidak ada hue gradient, gradient text, glow, colored shadow, atau blob
+- [ ] Tidak ada emoji di UI; satu set ikon, satu ukuran, satu stroke
+- [ ] Copy bebas hype, exclamation, greeting palsu, dan klaim tanpa bukti; semua mock data masuk akal
+- [ ] Tipe: maksimal dua family, weight 400-600, sentence case, angka tabular satu format
+- [ ] Radius bertingkat dan radius dalam konsisten
+- [ ] App memakai proporsi desktop nyata; landing hero utuh tanpa pita kosong; mobile 390px rapi
+- [ ] Ada minimal satu momen produk yang nyata (chart rapi, preview produk, objek ber-material), bukan filler
+- [ ] Hover, focus-visible, disabled, loading, empty, dan error state ada
+- [ ] Semua kontrol terlihat benar-benar bekerja; form tervalidasi; data tersimpan bila relevan
+- [ ] Semantik dan aksesibel: label, alt, button, urutan tab, kontras, reduced motion
+- [ ] `typecheck`, `lint`, `build`, `test` lulus (atau ketidakmampuannya dilaporkan jujur)
+- [ ] Uji template: kalau nama produk diganti produk lain, apakah layar ini masih cocok? Kalau ya, pertajam arah, copy, visual, dan signature-nya
+
+## Laporan akhir
+
+Sebutkan singkat: arah yang dipilih, apa yang dibangun, cara menjalankan, data mana yang masih mock, pemeriksaan yang sudah dijalankan, dan satu atau dua langkah lanjutan yang paling berguna.
+
+Kalau diminta memperbaiki layar lama yang sudah slop, alihkan ke skill `unslop`.
