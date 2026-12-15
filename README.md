@@ -1,8 +1,8 @@
 # crafted-app
 
-Skill untuk bikin website dan aplikasi (web, mobile, desktop) yang hasilnya kerasa dirancang manusia, bukan template AI.
+Agent Skill untuk membangun website, landing page, dashboard, aplikasi web, aplikasi mobile, dan aplikasi desktop dari nol yang terasa dirancang manusia, bukan AI slop.
 
-Sebelum ngoding, agent diajak mikir dulu: produknya apa, siapa yang pakai, alur paling gampangnya gimana, sampai token desain dan isi tiap layar. Jadi nggak ada lagi gradien ungu-biru, emoji di judul, copy hype, atau tombol yang nggak ngapa-ngapain. Hasilnya: tampilan rapi, UX jalan, copy masuk akal, dan kode yang benar-benar selesai.
+Skill ini mengganti kebiasaan template AI (gradien ungu-biru, emoji sebagai ikon, copy hype, mock data palsu, layout seragam, tombol mati) dengan alur kerja yang punya alasan: arah produk, UX dan alur pengguna, token desain, copy, layout sesuai platform, visual, state, dan kode yang benar-benar selesai.
 
 ## Isi
 
